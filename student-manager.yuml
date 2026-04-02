@@ -1,0 +1,28 @@
+// yUML Use Case Diagram - Student Manager
+
+// Student associations
+[Student]-(View details)
+[Student]-(View grades)
+
+// Teacher associations
+[Teacher]-(View students)
+[Teacher]-(Add student)
+[Teacher]-(Add grades)
+
+// Admin associations
+[Admin]-(Create account)
+[Admin]-(Add subjects)
+
+// <<include>> relationships
+(View details)<<include>>(Log in)
+(View grades)<<include>>(Log in)
+(View students)<<include>>(Log in)
+(Add student)<<include>>(Log in)
+(Add grades)<<include>>(Log in)
+(Log in)<<include>>(Verify credentials)
+
+// <<extend>> relationships
+(Display Account Locked Error)<<extend>>(Log in)
+(Display Student Already Added Error)<<extend>>(Add student)
+(Inspect statistical data)<<extend>>(Add grades)
+(Display Account Already Created Error)<<extend>>(Create account)
